@@ -1,0 +1,7 @@
+{
+  "database": "dolt",
+  "backend": "dolt",
+  "dolt_mode": "embedded",
+  "dolt_database": "carom",
+  "project_id": "b52207a8-9854-4086-9678-5c107341e806"
+}
