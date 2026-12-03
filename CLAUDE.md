@@ -2,39 +2,49 @@
 
 ## Project Overview
 
-**What:** [Brief description]
-**Stack:** [e.g., TypeScript, React, Node.js, PostgreSQL]
-**Status:** [Active development | Maintenance]
+**What:** Mobile-friendly Three.js simulator of a wooden carom board (flick/move pieces, adjustable friction and two-axis tilt). Physics sandbox, not a rules engine.
+**Stack:** TypeScript, Three.js, Vite, Vitest, Playwright (npm). Static client-side app, no backend.
+**Status:** Active development
 
 ## Commands
 
 ```
-npm run dev          # Dev server
-npm run build        # Production build
-npm test             # Run tests
-npm run lint         # Lint
-npm run typecheck    # Type checks (if available)
-npm run ci           # Full verification (if available)
-npm run e2e          # Critical-path/browser verification (if available)
+npm run dev          # Dev server (http://localhost:5173)
+npm run build        # Type-check + production build to dist/
+npm test             # Vitest unit tests (physics, tilt, interaction)
+npm run coverage     # Unit tests with coverage thresholds
+npm run typecheck    # tsc --noEmit
+npm run e2e          # Playwright desktop + mobile (needs: npx playwright install chromium)
+npm run ci           # build + test + e2e
 ```
+
+There is no `lint` script (no ESLint configured); strict `tsc` is the static gate.
 
 ## Structure
 
 ```
 src/
-  components/     # UI components
-  services/       # Business logic
-  utils/          # Pure utilities
-  types/          # Type definitions
-  config/         # Configuration
-tests/            # Mirrors src/ structure
-tests/scenarios/  # Critical-path scenario checks
+  physics/        # Fixed-timestep 2D simulation: no DOM, no three.js
+  interaction/    # Pointer -> world actions (select/flick/move): no DOM
+  render/         # Three.js scene, procedural textures, aim overlay
+  ui/             # DOM control bindings and status text
+  main.ts         # Wiring, pointer events, render loop, DEV-only debug API
+tests/unit/       # Vitest
+tests/e2e/        # Playwright (desktop, mobile-portrait, mobile-landscape)
 docs/             # SPEC.md, DECISIONS.md
 docs/templates/   # Task / review / scenario templates
 plans/current/    # Active execution briefs
 openspec/specs/   # Feature specifications
-examples/         # Known-good implementation patterns
 ```
+
+## Project conventions
+
+- Board axes: +x east, +y north, metres. Tilt: positive `ns` lowers north, positive `ew` lowers east.
+- Physics must stay free of rendering/DOM imports so tests can step it directly.
+- The renderer and the physics must both derive tilt from `tiltNormal()` in `src/physics/tilt.ts`.
+- No remote assets: textures are generated procedurally in `src/render/textures.ts`.
+- `window.__carom` is DEV-only; never reference it from production code paths.
+- This repo has no git remote yet and bd git hooks are intentionally not installed; "push" steps below apply once a remote exists.
 
 ## Naming
 

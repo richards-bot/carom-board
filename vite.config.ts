@@ -6,5 +6,11 @@ export default defineConfig({
   test: {
     include: ['tests/unit/**/*.test.ts'],
     environment: 'node',
+    coverage: {
+      provider: 'v8',
+      // Rendering and DOM wiring are exercised by the Playwright suite instead.
+      include: ['src/physics/**', 'src/interaction/**'],
+      thresholds: { lines: 90, functions: 90, branches: 80, statements: 90 },
+    },
   },
 });

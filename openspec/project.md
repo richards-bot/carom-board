@@ -2,30 +2,37 @@
 
 ## Identity
 
-- **Name:** [Project Name]
-- **Mission:** [One sentence]
-- **Target Users:** [Who and what they need]
+- **Name:** Carom Board
+- **Mission:** A browser sandbox for playing with a wooden carom board: flick, move, change friction, tilt.
+- **Target Users:** Anyone on a phone or desktop who wants to push carom pieces around and see believable physics.
 
 ## Status
 
-- **Phase:** [Discovery | Initial Dev | Active Dev | Maintenance]
-- **Codebase:** [Greenfield | Evolving | Stable]
-- **Test Coverage:** [None | Minimal | Moderate | Comprehensive]
+- **Phase:** Initial Dev
+- **Codebase:** Greenfield
+- **Test Coverage:** Comprehensive for physics/interaction (Vitest); critical UI flows in Playwright
 
 ## Technical Context
 
-- **Languages:** [e.g., TypeScript, Python]
-- **Frameworks:** [e.g., Next.js, Express]
-- **Data Stores:** [e.g., PostgreSQL, Redis]
-- **External Services:** [e.g., Stripe, Auth0]
+- **Languages:** TypeScript
+- **Frameworks:** Three.js, Vite, Vitest, Playwright
+- **Data Stores:** None
+- **External Services:** None
 
 ## Constraints
 
-- [Non-negotiable constraint 1]
-- [Non-negotiable constraint 2]
+- No remote textures or assets; everything is generated locally.
+- Physics stays independent of rendering and runs on a fixed timestep.
+- Visual tilt and physical tilt come from the same normal (see docs/DECISIONS.md ADR-002).
+
+Full requirements: `docs/SPEC.md`.
 
 ## Domain Terminology
 
 | Term | Definition |
 |------|------------|
-| [term] | [meaning in this project] |
+| Counter / coin | One of the 19 small discs (9 black, 9 ivory, 1 red queen) |
+| Striker | The larger, heavier disc normally flicked at the counters |
+| Rail | The raised wooden edge pieces bounce off |
+| Lean | Combined angle of the board from level when both tilt axes are set |
+| Slip angle | Lean above which resting pieces slide: atan(friction) |

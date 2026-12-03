@@ -43,6 +43,10 @@ function setText(el: Element, text: string): void {
   if (el.textContent !== text) el.textContent = text;
 }
 
+function setAttr(el: Element, name: string, value: string): void {
+  if (el.getAttribute(name) !== value) el.setAttribute(name, value);
+}
+
 /** Total lean of the board and the compass bearing (clockwise from north) of its downhill side. */
 export function describeLean(tilt: Tilt): { leanDeg: number; bearingDeg: number; compass: string } {
   const n = tiltNormal(tilt);
@@ -115,11 +119,11 @@ export class Ui {
   }
 
   sync(state: UiState): void {
-    this.modeFlick.setAttribute('aria-pressed', String(state.mode === 'flick'));
-    this.modeMove.setAttribute('aria-pressed', String(state.mode === 'move'));
+    setAttr(this.modeFlick, 'aria-pressed', String(state.mode === 'flick'));
+    setAttr(this.modeMove, 'aria-pressed', String(state.mode === 'move'));
     this.canvas.classList.toggle('mode-move', state.mode === 'move');
     this.canvas.classList.toggle('dragging', state.isDragging);
-    this.pause.setAttribute('aria-pressed', String(state.paused));
+    setAttr(this.pause, 'aria-pressed', String(state.paused));
     setText(this.pause, state.paused ? 'Resume' : 'Pause');
     this.pausedBadge.hidden = !state.paused;
     setText(this.hint, hintFor(state));
@@ -166,7 +170,7 @@ export class Ui {
     // Arrow points downhill; its length grows with the lean so diagonals read at a glance.
     const maxLean = describeLean({ ns: MAX_TILT_DEG, ew: MAX_TILT_DEG }).leanDeg;
     const scale = isLevel ? 0 : 0.35 + 0.65 * (lean.leanDeg / maxLean);
-    this.compassArrow.setAttribute('transform', `rotate(${lean.bearingDeg.toFixed(1)}) scale(${scale.toFixed(3)})`);
+    setAttr(this.compassArrow, 'transform', `rotate(${lean.bearingDeg.toFixed(1)}) scale(${scale.toFixed(3)})`);
     if (isLevel) {
       setText(this.slipNote, `Level. At this friction, resting pieces start to slide above ${slip.toFixed(1)}° of lean.`);
       return;

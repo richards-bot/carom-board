@@ -172,7 +172,7 @@ export class World {
       d.vy = 0;
       return;
     }
-    const scale = (Math.min(speed - frictionDrop, MAX_SPEED)) / speed;
+    const scale = Math.min(speed - frictionDrop, MAX_SPEED) / speed;
     d.vx *= scale;
     d.vy *= scale;
     d.x += d.vx * dt;
