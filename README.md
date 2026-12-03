@@ -55,8 +55,9 @@ unused-code checks as the static gate.
 | **Flick** (default) | Tap a piece to select it (the striker starts selected). Press and pull back like a slingshot, then release. The arrow shows direction, its length and colour show power, and the dots show the path to the first rail. You can start the pull on the piece or on any empty part of the board. `Esc` cancels. |
 | **Move** | Drag any piece to a new spot. It pushes neighbours aside. Drop it on a pocket to sink it. |
 | **Pause / Resume** | Freezes the physics. You can still move pieces while paused. |
+| **Return** | Puts sunk pieces back near where they started. |
+| **Settings** | Opens the drawer with the controls below (bottom sheet in portrait, side drawer in landscape). The board shrinks to stay fully visible beside it. Close it with **Close**, `Esc` or the Settings button and the board takes the whole screen again. |
 | **Reset layout** | Re-racks everything. Tilt and friction stay as they are. |
-| **Return pocketed** | Puts sunk pieces back near where they started. |
 | **Friction** | 0.02 (very slick) to 0.50 (sticky). Default 0.12. |
 | **Board tilt** | North/south and east/west, each up to 15 degrees either way, independently, so diagonals work. **Level** zeroes both. |
 
@@ -75,7 +76,7 @@ resting pieces, lower the friction.
 - `src/interaction/`: turns board-space pointer positions into select, flick and move actions.
 - `src/render/`: Three.js scene. Wood grain, board markings and piece faces are painted onto
   canvases at start-up; nothing is downloaded.
-- `src/ui/`: control panel bindings and status text.
+- `src/ui/`: toolbar and settings drawer bindings, and status text.
 - `docs/SPEC.md` has the requirements; `docs/DECISIONS.md` records the design choices.
 
 In dev mode only, `window.__carom` exposes `getState()`, `boardToClient(x, y)` and
@@ -95,8 +96,10 @@ In dev mode only, `window.__carom` exposes `getState()`, `boardToClient(x, y)` a
   labelled for screen readers, but aiming and dragging on the canvas need a mouse or touch.
 - **One pointer at a time.** A second finger is ignored; there is no pinch-zoom or camera
   control, and the camera angle is fixed.
-- **Small landscape phones scroll the control panel.** On a phone held sideways the panel
-  is taller than the screen, so the Level button may need a short scroll inside the panel.
+- **Small landscape phones scroll the settings drawer.** On a phone held sideways the drawer
+  is taller than the screen, so Level and Reset layout need a short scroll inside it.
+- **Hints hide while the drawer is open on small screens.** There is no spare margin for
+  them next to the shrunken board; they return when the drawer closes.
 - **Slow without a GPU.** With software WebGL the scene renders at roughly 10 fps. The
   physics stays correct but runs slower than real time if frames take longer than 0.1 s.
 - **Tested in Chromium only.** The Playwright suite uses desktop Chrome and Pixel 7

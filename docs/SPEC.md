@@ -67,9 +67,12 @@ keyboard-driven play on the board itself, any network access or remote assets.
 - [x] A tally shows how many pieces of each colour are pocketed.
 
 ### FR7: Responsive, accessible UI
-- [x] Portrait: board above, controls below. Landscape: board left, controls right. The whole board is always visible.
+- [x] The board takes all the space the toolbar leaves. Portrait: a one-row toolbar above the board. Landscape: a narrow toolbar rail left of it. The whole board is always visible and centred.
+- [x] The toolbar holds Flick, Move, Pause, Return and Settings. Friction, tilt, Level and Reset layout live in the Settings drawer: a bottom sheet in portrait, a side drawer in landscape.
+- [x] The closed drawer is `hidden` and reserves no space. The open drawer sits beside the board (which shrinks to stay fully visible) and never covers it, so touches in the drawer cannot reach pieces.
+- [x] The drawer is a labelled non-modal `dialog`: opening moves focus to its Close button; Close, `Esc` or the Settings button close it and return focus to Settings (`aria-expanded` tracks state).
 - [x] Every control is a native button or range input with a label; toggle state uses `aria-pressed`; hints and tilt status use polite live regions; buttons are at least 44 px tall.
-- [x] Short instructions are always visible and change with the current mode and gesture.
+- [x] Short instructions overlay the margin around the board and change with the current mode and gesture. On small screens they are hidden while the drawer is open.
 
 ## Non-Functional
 
@@ -103,7 +106,9 @@ tests/e2e/       Playwright: desktop, mobile portrait, mobile landscape
 | Pockets, return, reset | `world.test.ts` | pockets test |
 | Flick and move | `controller.test.ts` | flick, select-then-flick and move tests (mouse and touch) |
 | Pause / resume | | pause test |
-| No page scroll, large labelled controls, both orientations | | layout test, scroll checks |
+| No page scroll, large labelled controls, both orientations | | board-fills-viewport test, scroll checks |
+| Board grows with drawer closed; drawer accessibility | | drawer layout test, drawer dialog test |
+| Input stays accurate after drawer toggles and resizes; drawer drags never touch pieces | | resize/toggle test, drawer drag test |
 
 ## Known Limitations
 

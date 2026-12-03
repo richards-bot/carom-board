@@ -32,7 +32,7 @@ const FRICTION_NAMES: ReadonlyArray<[limit: number, name: string]> = [
   [Infinity, 'sticky'],
 ];
 
-function byId<T extends HTMLElement | SVGElement = HTMLElement>(id: string): T {
+export function byId<T extends HTMLElement | SVGElement = HTMLElement>(id: string): T {
   const el = document.getElementById(id);
   if (!el) throw new Error(`Missing element #${id}`);
   return el as unknown as T;
@@ -60,7 +60,7 @@ function axisText(value: number, positive: string, negative: string): string {
   return `${Math.abs(value).toFixed(1)}° ${value > 0 ? positive : negative} down`;
 }
 
-/** Every hint must fit in two lines on a 360px-wide phone; the HUD reserves exactly that. */
+/** Keep every hint to two lines on a 360px-wide phone so the overlay stays clear of the board. */
 function hintFor(state: UiState): string {
   if (state.mode === 'move') {
     if (state.isDragging) return 'Drop the piece where you want it. A pocket will sink it.';

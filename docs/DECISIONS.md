@@ -108,6 +108,23 @@ Browser tests can read physics state and convert board points to screen pixels f
 ### Decision
 The project started from `claude-code-project-template`. Its git history was moved to `../carom-board-template-history`, `setup.sh` and template-only files were removed, and beads was initialised with `--skip-hooks --skip-agents` so no git hooks or editor integrations were installed. `.claude/hooks.json` is kept as reference but is not active configuration.
 
+## ADR-007: Board-first layout with a non-modal, in-flow settings drawer
+
+**Date:** 2026-12-03 | **Status:** Accepted
+
+### Context
+The always-visible control panel took up to half of a phone screen, leaving the board small.
+
+### Decision
+A thin toolbar (row in portrait, rail in landscape) keeps Flick, Move, Pause, Return and Settings. Friction, tilt, Level and Reset layout move to a drawer that is `hidden` when closed. When open it is a grid track beside the board, not an overlay, and it is a non-modal `role="dialog"`: focus moves in and is handed back, but is not trapped. Hints and the tally overlay the canvas margin with `pointer-events: none`.
+
+### Options Considered
+- **Overlay drawer with backdrop (modal):** board keeps its size / hides the board while you change the tilt that you want to watch, and needs extra guarding so drawer touches never reach the canvas.
+- **In-flow, non-modal drawer (chosen):** the whole board stays visible and playable while tuning, nothing is ever behind the drawer / the board resizes on toggle (handled by the existing `ResizeObserver`, plus an immediate redraw to avoid a blank frame).
+
+### Consequences
+Closed, the canvas covers over 85% of the viewport in every tested layout. The page is never inert, so there is no focus trap to maintain. Reset layout is one tap further away.
+
 ## Quick Reference
 
 | ADR | Title | Status | Date |
@@ -118,3 +135,4 @@ The project started from `claude-code-project-template`. Its git history was mov
 | 004 | Slingshot flick, relative anchor | Accepted | 2026-12-03 |
 | 005 | Dev-only debug API | Accepted | 2026-12-03 |
 | 006 | Template bootstrap handling | Accepted | 2026-12-03 |
+| 007 | Board-first layout, in-flow settings drawer | Accepted | 2026-12-03 |

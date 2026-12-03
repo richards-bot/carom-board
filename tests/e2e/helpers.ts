@@ -34,19 +34,17 @@ export const toClient = (page: Page, board: Pt): Promise<Pt> =>
   page.evaluate(({ x, y }) => window.__carom!.boardToClient(x, y), board);
 
 /**
- * A real pointer gesture between two board points: touch (via CDP, so the browser
+ * A real pointer gesture between two screen points: touch (via CDP, so the browser
  * synthesises genuine touch-type pointer events) on mobile projects, mouse on desktop.
  * `beforeRelease` runs while the pointer is still down.
  */
-export async function dragOnBoard(
+export async function dragOnScreen(
   page: Page,
   isMobile: boolean,
-  fromBoard: Pt,
-  toBoard: Pt,
+  from: Pt,
+  to: Pt,
   beforeRelease?: () => Promise<void>,
 ): Promise<void> {
-  const from = await toClient(page, fromBoard);
-  const to = await toClient(page, toBoard);
   const STEPS = 8;
   const at = (i: number) => ({
     x: from.x + ((to.x - from.x) * i) / STEPS,
@@ -71,6 +69,25 @@ export async function dragOnBoard(
   await beforeRelease?.();
   await touch('touchEnd', []);
   await cdp.detach();
+}
+
+/** The same gesture between two board points (metres). */
+export async function dragOnBoard(
+  page: Page,
+  isMobile: boolean,
+  fromBoard: Pt,
+  toBoard: Pt,
+  beforeRelease?: () => Promise<void>,
+): Promise<void> {
+  await dragOnScreen(page, isMobile, await toClient(page, fromBoard), await toClient(page, toBoard), beforeRelease);
+}
+
+export const settingsDrawer = (page: Page) => page.getByRole('dialog', { name: 'Settings' });
+
+/** Friction, tilt and Reset layout live in the Settings drawer, which starts closed. */
+export async function openSettings(page: Page): Promise<void> {
+  await page.getByRole('button', { name: 'Settings', exact: true }).click();
+  await expect(settingsDrawer(page)).toBeVisible();
 }
 
 export async function tapOnBoard(page: Page, isMobile: boolean, board: Pt): Promise<void> {

@@ -4,6 +4,7 @@ import type { Tilt } from './physics/tilt';
 import { World, type DiscKind } from './physics/world';
 import { InteractionController } from './interaction/controller';
 import { BoardView } from './render/board-view';
+import { SettingsDrawer } from './ui/settings-drawer';
 import { Ui } from './ui/ui';
 import type { CaromDebugApi } from './debug-api';
 
@@ -36,6 +37,8 @@ const ui = new Ui({
   onFriction: (mu) => world.setFriction(mu),
   onTilt: setTilt,
 });
+
+new SettingsDrawer();
 
 function countPocketed(): Record<DiscKind, number> {
   const counts: Record<DiscKind, number> = { black: 0, ivory: 0, red: 0, striker: 0 };
@@ -74,7 +77,7 @@ function bindPointer(boardView: BoardView): void {
     const slop = event.pointerType === 'mouse' ? MOUSE_SLOP : TOUCH_SLOP;
     if (!controller.pointerDown(point, slop)) return;
     activePointer = event.pointerId;
-    // Capture so a pull-back can continue past the canvas edge and over the control panel.
+    // Capture so a pull-back can continue past the canvas edge and over the toolbar or drawer.
     canvas.setPointerCapture(event.pointerId);
   });
   canvas.addEventListener('pointermove', (event) => {
@@ -130,7 +133,11 @@ function start(): void {
   }
   const boardView = view;
   bindPointer(boardView);
-  new ResizeObserver(() => boardView.resize()).observe(canvas);
+  new ResizeObserver(() => {
+    boardView.resize();
+    // Resizing clears the drawing buffer; redraw now so toggling the drawer never flashes an empty frame.
+    boardView.render(world, controller, 0);
+  }).observe(canvas);
   if (import.meta.env.DEV) installDebugApi(boardView);
 
   let last = performance.now();

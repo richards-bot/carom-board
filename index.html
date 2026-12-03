@@ -10,40 +10,42 @@
   </head>
   <body>
     <div id="app">
-      <main id="stage">
-        <header id="hud">
-          <div class="hud-top">
-            <h1>Carom Board</h1>
-            <p id="tally" aria-live="polite"></p>
-          </div>
-          <p id="hint" aria-live="polite"></p>
-        </header>
-        <div id="board-wrap">
-          <canvas
-            id="board"
-            role="img"
-            aria-label="Wooden carom board with nineteen counters and a striker. Drag on the board to flick or move pieces; all other controls are in the controls panel."
-          ></canvas>
-          <div id="aim-readout" hidden>
-            <span class="aim-label">Power</span>
-            <div class="power-track" aria-hidden="true"><div id="power-fill"></div></div>
-            <span id="aim-text"></span>
-          </div>
-          <p id="paused-badge" hidden>Paused</p>
-          <p id="fatal" role="alert" hidden></p>
-        </div>
-      </main>
-
-      <aside id="panel" aria-label="Controls">
-        <div class="row segmented" role="group" aria-label="Interaction mode">
+      <header id="toolbar">
+        <h1 class="visually-hidden">Carom Board</h1>
+        <div class="segmented" role="group" aria-label="Interaction mode">
           <button type="button" id="mode-flick" aria-pressed="true">Flick</button>
           <button type="button" id="mode-move" aria-pressed="false">Move</button>
         </div>
+        <button type="button" id="btn-pause" aria-pressed="false">Pause</button>
+        <button type="button" id="btn-return" aria-label="Return pocketed pieces to the board" disabled>Return</button>
+        <button type="button" id="btn-settings" aria-haspopup="dialog" aria-expanded="false" aria-controls="settings-drawer">
+          Settings
+        </button>
+      </header>
 
-        <div class="row actions">
-          <button type="button" id="btn-pause" aria-pressed="false">Pause</button>
-          <button type="button" id="btn-reset">Reset layout</button>
-          <button type="button" id="btn-return" aria-label="Return pocketed pieces to the board" disabled>Return pocketed</button>
+      <main id="stage">
+        <canvas
+          id="board"
+          role="img"
+          aria-label="Wooden carom board with nineteen counters and a striker. Drag on the board to flick or move pieces; all other controls are in the toolbar and the Settings drawer."
+        ></canvas>
+        <div id="info">
+          <p id="tally" aria-live="polite"></p>
+          <p id="hint" aria-live="polite"></p>
+        </div>
+        <div id="aim-readout" hidden>
+          <span class="aim-label">Power</span>
+          <div class="power-track" aria-hidden="true"><div id="power-fill"></div></div>
+          <span id="aim-text"></span>
+        </div>
+        <p id="paused-badge" hidden>Paused</p>
+        <p id="fatal" role="alert" hidden></p>
+      </main>
+
+      <aside id="settings-drawer" role="dialog" aria-labelledby="settings-title" hidden>
+        <div class="drawer-head">
+          <h2 id="settings-title">Settings</h2>
+          <button type="button" id="btn-close-settings" aria-label="Close settings">Close</button>
         </div>
 
         <div class="control">
@@ -89,6 +91,8 @@
             <button type="button" id="btn-level">Level</button>
           </div>
         </fieldset>
+
+        <button type="button" id="btn-reset">Reset layout</button>
       </aside>
     </div>
     <script type="module" src="/src/main.ts"></script>
