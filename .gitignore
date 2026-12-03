@@ -78,3 +78,7 @@ openspec/drafts/
 .beads-credential-key
 .beads/proxieddb/
 *.gate.lock*
+
+# Playwright
+test-results/
+playwright-report/
