@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#1c1410" />
+    <meta name="description" content="A wooden carom board simulator with flick shots, free piece placement, adjustable friction and board tilt." />
+    <title>Carom Board</title>
+    <link rel="stylesheet" href="/src/styles.css" />
+  </head>
+  <body>
+    <div id="app">
+      <main id="stage">
+        <header id="hud">
+          <div class="hud-top">
+            <h1>Carom Board</h1>
+            <p id="tally" aria-live="polite"></p>
+          </div>
+          <p id="hint" aria-live="polite"></p>
+        </header>
+        <div id="board-wrap">
+          <canvas
+            id="board"
+            role="img"
+            aria-label="Wooden carom board with nineteen counters and a striker. Drag on the board to flick or move pieces; all other controls are in the controls panel."
+          ></canvas>
+          <div id="aim-readout" hidden>
+            <span class="aim-label">Power</span>
+            <div class="power-track" aria-hidden="true"><div id="power-fill"></div></div>
+            <span id="aim-text"></span>
+          </div>
+          <p id="paused-badge" hidden>Paused</p>
+          <p id="fatal" role="alert" hidden></p>
+        </div>
+      </main>
+
+      <aside id="panel" aria-label="Controls">
+        <div class="row segmented" role="group" aria-label="Interaction mode">
+          <button type="button" id="mode-flick" aria-pressed="true">Flick</button>
+          <button type="button" id="mode-move" aria-pressed="false">Move</button>
+        </div>
+
+        <div class="row actions">
+          <button type="button" id="btn-pause" aria-pressed="false">Pause</button>
+          <button type="button" id="btn-reset">Reset layout</button>
+          <button type="button" id="btn-return" aria-label="Return pocketed pieces to the board" disabled>Return pocketed</button>
+        </div>
+
+        <div class="control">
+          <div class="control-head">
+            <label for="friction">Friction</label>
+            <output id="friction-out" for="friction"></output>
+          </div>
+          <input type="range" id="friction" min="0.02" max="0.5" step="0.01" aria-describedby="slip-note" />
+        </div>
+
+        <fieldset class="tilt">
+          <legend>Board tilt</legend>
+          <div class="control">
+            <div class="control-head">
+              <label for="tilt-ns">North / south</label>
+              <output id="tilt-ns-out" for="tilt-ns"></output>
+            </div>
+            <input type="range" id="tilt-ns" min="-15" max="15" step="0.5" value="0" />
+            <div class="ends" aria-hidden="true"><span>South down</span><span>North down</span></div>
+          </div>
+          <div class="control">
+            <div class="control-head">
+              <label for="tilt-ew">East / west</label>
+              <output id="tilt-ew-out" for="tilt-ew"></output>
+            </div>
+            <input type="range" id="tilt-ew" min="-15" max="15" step="0.5" value="0" />
+            <div class="ends" aria-hidden="true"><span>West down</span><span>East down</span></div>
+          </div>
+          <div class="row level-row">
+            <svg id="compass" viewBox="-50 -50 100 100" aria-hidden="true">
+              <circle r="40" class="compass-ring" />
+              <text y="-41" class="compass-n">N</text>
+              <text x="45" y="4">E</text>
+              <text y="49">S</text>
+              <text x="-45" y="4">W</text>
+              <g id="compass-arrow">
+                <line x1="0" y1="0" x2="0" y2="-30" />
+                <path d="M -6 -26 L 0 -38 L 6 -26 Z" />
+              </g>
+              <circle r="4" class="compass-hub" />
+            </svg>
+            <p id="slip-note" aria-live="polite"></p>
+            <button type="button" id="btn-level">Level</button>
+          </div>
+        </fieldset>
+      </aside>
+    </div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
